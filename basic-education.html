@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basic Education | DLSJBC</title>
+<meta name="description" content="Basic Education (K-10) program at DLSJBC.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Fraunces:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+
+<!-- AOS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"/>
+
+<style>
+
+  :root{
+    --green-950:#07271a;
+    --green-900:#0b3d24;
+    --green-800:#0f5230;
+    --green-700:#14663c;
+    --green-600:#1a7d4a;
+    --gold-500:#c9a24a;
+    --gold-400:#dab868;
+    --gold-300:#e8cf9a;
+    --cream-50:#faf8f2;
+    --cream-100:#f3efe3;
+    --ink-900:#12201a;
+    --ink-600:#3d4d44;
+    --line:#e2ddc9;
+    --radius:18px;
+    --shadow-soft: 0 10px 40px -12px rgba(11,61,36,0.18);
+  }
+  html{scroll-behavior:smooth;}
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    background:var(--cream-50);
+    color:var(--ink-900);
+    overflow-x:hidden;
+    transition:background .4s ease, color .4s ease;
+  }
+  h1,h2,h3,h4,.display{
+    font-family:'Poppins',sans-serif;
+    font-weight:800;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  .eyebrow{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:0.95rem;
+    color:var(--gold-500);
+    letter-spacing:0.02em;
+  }
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--gold-300); color:var(--green-950);}
+
+  /* Dark mode */
+  body.dark{
+    background:#081712;
+    color:#eef3ee;
+  }
+  body.dark .surface{background:#0f2419; border-color:#1d3a2a;}
+  body.dark .card{background:#0f2419; border-color:#1d3a2a; color:#eef3ee;}
+  body.dark .navbar{background:rgba(8,23,18,0.75); border-color:#1d3a2a;}
+  body.dark .section-alt{background:#0b1f16;}
+  body.dark .footer{background:var(--green-950); color:#cfe3d5; padding:14px 5% 10px; position:relative; overflow:hidden; font-size:0.68rem;}
+  body.dark .muted{color:#a9bdae;}
+  body.dark .line{border-color:#1d3a2a !important;}
+
+    /* Custom cursor - glow only, no ring */
+  @media (hover:hover) and (pointer:fine){
+    body{cursor:none;}
+    a, button, .magnetic, input, textarea, select, .card, .faq-q{cursor:none;}
+  }
+  .cursor-dot{
+    position:fixed; top:0; left:0; pointer-events:none; z-index:10000;
+    transform:translate(-50%,-50%); will-change:transform;
+    width:10px; height:10px; border-radius:50%;
+    background:var(--gold-500);
+    box-shadow:0 0 8px 2px rgba(201,162,74,0.9),
+               0 0 18px 6px rgba(201,162,74,0.5),
+               0 0 32px 12px rgba(201,162,74,0.25);
+    transition:opacity .2s ease, background .3s ease, box-shadow .25s ease, width .25s ease, height .25s ease;
+  }
+  .cursor-dot.hovering{
+    width:14px; height:14px;
+    background:var(--gold-400);
+    box-shadow:0 0 12px 3px rgba(201,162,74,1),
+               0 0 26px 10px rgba(201,162,74,0.6),
+               0 0 46px 16px rgba(201,162,74,0.3);
+  }
+  .cursor-dot.clicking{ width:7px; height:7px; }
+  body.dark .cursor-dot{ background:var(--gold-400); }
+  @media (max-width: 900px){
+    .cursor-dot{ display:none; }
+    body, a, button{ cursor:auto !important; }
+  }
+
+  /* Scroll progress */
+  #scroll-progress{
+    position:fixed; top:0; left:0; height:3px; width:0%;
+    background:linear-gradient(90deg,var(--gold-500),var(--green-600));
+    z-index:9999; transition:width .1s linear;
+  }
+
+
+  /* Navbar */
+  .navbar{
+    position:fixed; top:0; left:0; right:0; z-index:1000;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 5%;
+    background:rgba(250,248,242,0.6);
+    backdrop-filter: blur(14px);
+    border-bottom:1px solid transparent;
+    transition:all .35s ease;
+  }
+  .navbar.scrolled{
+    padding:12px 5%;
+    background:rgba(250,248,242,0.92);
+    border-color:var(--line);
+    box-shadow:0 4px 24px -8px rgba(0,0,0,0.08);
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .crest{
+    width:42px;height:42px; position:relative; flex-shrink:0; object-fit:contain;
+  }
+  .brand-text .name{font-size:1.05rem; font-weight:800; line-height:1;}
+  .brand-text .sub{font-size:0.65rem; letter-spacing:0.15em; color:var(--gold-500); text-transform:uppercase;}
+
+  .nav-links{display:flex; gap:2px; align-items:center;}
+  .nav-links a{
+    position:relative; padding:10px 14px; font-size:0.88rem; font-weight:600; color:var(--ink-600);
+  }
+  .nav-links a::after{
+    content:''; position:absolute; left:14px; right:14px; bottom:6px; height:2px;
+    background:var(--gold-500); transform:scaleX(0); transform-origin:left; transition:transform .3s ease;
+  }
+  .nav-links a:hover{color:var(--green-800);}
+  .nav-links a:hover::after{transform:scaleX(1);}
+  body.dark .nav-links a{color:#cfe0d3;}
+
+  .nav-actions{display:flex; align-items:center; gap:10px;}
+  .icon-btn{
+    width:38px;height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--line); background:transparent; cursor:pointer; transition:all .25s ease;
+  }
+  .icon-btn:hover{background:var(--green-800); color:#fff; border-color:var(--green-800); transform:translateY(-2px);}
+  .btn-primary{
+    background:linear-gradient(135deg,var(--green-700),var(--green-900));
+    color:#fff; padding:11px 22px; border-radius:999px; font-weight:600; font-size:0.88rem;
+    border:none; cursor:pointer; position:relative; overflow:hidden;
+    box-shadow:0 8px 24px -8px rgba(11,61,36,0.5);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 12px 28px -6px rgba(11,61,36,0.6);}
+  .btn-gold{
+    background:linear-gradient(135deg,var(--gold-400),var(--gold-500));
+    color:var(--green-950);
+  }
+  .btn-outline{
+    border:1.5px solid rgba(255,255,255,0.5); color:#fff; padding:11px 22px; border-radius:999px;
+    font-weight:600; font-size:0.88rem; background:transparent; cursor:pointer; transition:all .25s ease;
+  }
+  .btn-outline:hover{background:rgba(255,255,255,0.12); transform:translateY(-2px);}
+
+  /* mobile nav */
+  .burger{display:none; width:40px; height:40px; border-radius:50%; border:1px solid var(--line); align-items:center; justify-content:center; cursor:pointer; background:transparent;}
+  @media(max-width:980px){
+    .nav-links{display:none;}
+    .burger{display:flex;}
+  }
+  #mobile-menu{
+    position:fixed; top:0; right:-100%; width:78%; max-width:320px; height:100%; z-index:1100;
+    background:var(--green-950); padding:90px 30px; transition:right .4s ease;
+    display:flex; flex-direction:column; gap:6px;
+  }
+  #mobile-menu.open{right:0;}
+  #mobile-menu a{color:#e9f2ec; font-weight:600; padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.08);}
+  #menu-overlay{position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:1050; display:none;}
+  #menu-overlay.show{display:block;}
+  .menu-close{position:absolute; top:24px; right:24px; color:#fff; font-size:1.6rem; background:none; border:none; cursor:pointer;}
+
+  /* HERO */
+  .hero{
+    position:relative; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    overflow:hidden; text-align:center;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(201,162,74,0.25), transparent 60%),
+      linear-gradient(180deg, var(--green-950) 0%, var(--green-900) 55%, var(--green-800) 100%);
+  }
+  .hero-grid{
+    position:absolute; inset:0;
+    background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size:56px 56px;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, black 40%, transparent 90%);
+  }
+  .leaf{
+    position:absolute; border-radius:50% 0; opacity:0.55; pointer-events:none;
+    background:linear-gradient(135deg, var(--gold-400), var(--green-600));
+  }
+  .hero-inner{position:relative; z-index:3; padding:0 20px; max-width:900px;}
+  .hero-crest{width:88px;height:88px; margin:0 auto 26px; opacity:0; }
+  .hero-eyebrow{
+    color:var(--gold-300); font-family:'Fraunces',serif; font-style:italic; font-size:1.05rem; margin-bottom:18px;
+    opacity:0;
+  }
+  .hero h1{
+    color:#fdfcf7; font-size:clamp(2.4rem, 6vw, 4.6rem); line-height:1.04; overflow:hidden;
+  }
+  .hero h1 span{display:inline-block; transform:translateY(110%); opacity:0;}
+  .hero-sub{
+    color:#cfe3d5; font-size:1.15rem; max-width:560px; margin:26px auto 38px; font-weight:400; opacity:0;
+  }
+  .hero-btns{display:flex; gap:16px; justify-content:center; flex-wrap:wrap; opacity:0;}
+  .scroll-indicator{
+    position:absolute; bottom:34px; left:50%; transform:translateX(-50%); z-index:3;
+    display:flex; flex-direction:column; align-items:center; gap:8px; color:var(--cream-100);
+    font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; opacity:0.75;
+  }
+  .mouse{width:24px;height:38px;border:2px solid var(--cream-100); border-radius:14px; position:relative;}
+  .mouse::before{
+    content:''; position:absolute; top:6px; left:50%; width:4px;height:8px; background:var(--gold-400);
+    border-radius:2px; transform:translateX(-50%); animation:scrolldot 1.6s ease infinite;
+  }
+  @keyframes scrolldot{0%{opacity:1; top:6px;}70%{opacity:0; top:20px;}100%{opacity:0; top:6px;}}
+
+  /* generic sections */
+  section{padding:110px 5%; position:relative;}
+  .section-alt{background:var(--cream-100);}
+  .container{max-width:1180px; margin:0 auto;}
+  .section-head{max-width:640px; margin-bottom:60px;}
+  .section-head.center{margin-left:auto; margin-right:auto; text-align:center;}
+  .section-head h2{font-size:clamp(1.9rem,3.6vw,2.8rem); margin-top:10px; color:var(--green-950);}
+  body.dark .section-head h2{color:#f0f5f1;}
+  .muted{color:var(--ink-600);}
+
+  /* Growth path — the K-10 journey as a single ascending trail */
+  .growth-path{position:relative; max-width:800px; margin:0 auto;}
+  .growth-path::before{
+    content:''; position:absolute; left:29px; top:8px; bottom:8px; width:2px;
+    background:linear-gradient(180deg, var(--gold-500), var(--green-600) 48%, var(--green-950));
+    opacity:0.4;
+  }
+  @media(max-width:600px){.growth-path::before{left:19px;}}
+
+  .tier{position:relative; padding-left:68px; margin-bottom:52px;}
+  .tier:last-child{margin-bottom:0;}
+  @media(max-width:600px){.tier{padding-left:46px;}}
+
+  .tier-dot{
+    position:absolute; left:20px; top:4px; width:20px; height:20px; border-radius:50%;
+    background:var(--tier-color); box-shadow:0 0 0 5px var(--cream-50);
+  }
+  body.dark .tier-dot{box-shadow:0 0 0 5px #081712;}
+  @media(max-width:600px){.tier-dot{left:10px;}}
+
+  .tier-kinder{--tier-color:var(--gold-500);}
+  .tier-elem{--tier-color:var(--green-600);}
+  .tier-junior{--tier-color:var(--green-950);}
+  body.dark .tier-junior{--tier-color:var(--green-600);}
+
+  .tier-eyebrow{
+    font-family:'Fraunces',serif; font-style:italic; font-size:0.88rem; color:var(--tier-color);
+  }
+  .tier-title{font-size:1.35rem; color:var(--green-950); margin:5px 0 22px;}
+  body.dark .tier-title{color:#eef3ee;}
+
+  .node-row{display:flex; flex-wrap:wrap; row-gap:22px;}
+  .node{display:flex; flex-direction:column; align-items:center; gap:9px; position:relative; padding-right:26px;}
+  .node:last-child{padding-right:0;}
+  .node::after{
+    content:''; position:absolute; top:23px; right:2px; width:24px; height:2px; background:var(--line);
+  }
+  .node:last-child::after{display:none;}
+  body.dark .node::after{background:#1d3a2a;}
+
+  .node-circle{
+    width:46px; height:46px; border-radius:50%; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Poppins',sans-serif; font-weight:800; font-size:0.95rem; color:#fff;
+    background:var(--tier-color); box-shadow:0 8px 18px -8px rgba(11,61,36,0.5);
+    transition:transform .3s ease;
+  }
+  .node-circle.node-circle-lg{width:58px; height:58px; font-size:1.4rem;}
+  .node:hover .node-circle{transform:translateY(-5px) scale(1.08);}
+  .node-label{font-size:0.78rem; font-weight:600; color:var(--ink-600); white-space:nowrap;}
+  body.dark .node-label{color:#a9bdae;}
+
+  /* Stats strip */
+  .be-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-bottom:80px;}
+  body.dark .be-stats{background:#1d3a2a; border-color:#1d3a2a;}
+  .be-stat{background:var(--cream-50); padding:32px 20px; text-align:center; transition:background .3s ease;}
+  body.dark .be-stat{background:#0f2419;}
+  .be-stat:hover{background:var(--cream-100);}
+  body.dark .be-stat:hover{background:#0b1f16;}
+  .be-stat-num{font-family:'Poppins',sans-serif; font-weight:900; font-size:2.2rem; color:var(--green-900); line-height:1;}
+  body.dark .be-stat-num{color:var(--gold-400);}
+  .be-stat-label{font-size:0.78rem; color:var(--ink-600); margin-top:8px; text-transform:uppercase; letter-spacing:0.05em;}
+  body.dark .be-stat-label{color:#a9bdae;}
+  @media(max-width:700px){.be-stats{grid-template-columns:repeat(2,1fr);}}
+
+  /* Level tabs */
+  .be-tabs{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:44px;}
+  .be-tab{
+    padding:12px 26px; border-radius:999px; border:1.5px solid var(--line); background:transparent;
+    font-family:'Poppins',sans-serif; font-weight:700; font-size:0.88rem; color:var(--ink-600);
+    cursor:pointer; transition:all .3s ease;
+  }
+  .be-tab:hover{border-color:var(--gold-500); color:var(--green-900);}
+  .be-tab.active{background:linear-gradient(135deg,var(--green-700),var(--green-900)); color:#fff; border-color:transparent; box-shadow:0 8px 20px -8px rgba(11,61,36,0.5);}
+  body.dark .be-tab{color:#cfe0d3; border-color:#1d3a2a;}
+  body.dark .be-tab.active{color:#fff;}
+
+  .be-panel{display:none;}
+  .be-panel.active{display:block; animation:beFadeIn .5s ease;}
+  @keyframes beFadeIn{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);}}
+
+  .be-panel-card{
+    background:var(--cream-50); border:1px solid var(--line); border-radius:24px; padding:48px;
+    display:grid; grid-template-columns:280px 1fr; gap:44px; align-items:start;
+    box-shadow:var(--shadow-soft); position:relative; overflow:hidden;
+  }
+  body.dark .be-panel-card{background:#0f2419; border-color:#1d3a2a;}
+  .be-panel-card::before{
+    content:''; position:absolute; top:-60px; right:-60px; width:220px; height:220px; border-radius:50%;
+    background:radial-gradient(circle, var(--panel-color, var(--gold-300)) 0%, transparent 70%); opacity:0.35;
+  }
+  @media(max-width:760px){.be-panel-card{grid-template-columns:1fr; padding:32px;}}
+
+  .be-panel-badge{
+    width:76px;height:76px; border-radius:22px; display:flex; align-items:center; justify-content:center;
+    font-size:2.1rem; background:var(--panel-color, var(--gold-400)); margin-bottom:20px;
+    box-shadow:0 10px 24px -10px rgba(11,61,36,0.5);
+  }
+  .be-panel-eyebrow{font-family:'Fraunces',serif; font-style:italic; color:var(--panel-color, var(--gold-500)); font-size:0.95rem;}
+  .be-panel-title{font-size:1.7rem; color:var(--green-950); margin:8px 0 14px;}
+  body.dark .be-panel-title{color:#eef3ee;}
+  .be-panel-desc{color:var(--ink-600); font-size:0.95rem; line-height:1.7;}
+  body.dark .be-panel-desc{color:#a9bdae;}
+
+  .be-grade-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(90px,1fr)); gap:14px; position:relative; z-index:2;}
+  .be-grade{
+    background:var(--cream-100); border:1px solid var(--line); border-radius:14px; padding:18px 10px; text-align:center;
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease; cursor:default;
+  }
+  body.dark .be-grade{background:#0b1f16; border-color:#1d3a2a;}
+  .be-grade:hover{transform:translateY(-6px); box-shadow:0 14px 28px -12px rgba(11,61,36,0.35); border-color:var(--panel-color, var(--gold-500));}
+  .be-grade-num{font-family:'Poppins',sans-serif; font-weight:800; font-size:1.3rem; color:var(--panel-color, var(--green-800));}
+  .be-grade-label{font-size:0.72rem; color:var(--ink-600); margin-top:4px;}
+  body.dark .be-grade-label{color:#a9bdae;}
+
+  .be-tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px;}
+  .be-tag{
+    font-size:0.76rem; font-weight:600; padding:6px 14px; border-radius:999px;
+    background:rgba(201,162,74,0.12); color:var(--green-900); border:1px solid rgba(201,162,74,0.3);
+  }
+  body.dark .be-tag{color:#dab868; background:rgba(218,184,104,0.1); border-color:rgba(218,184,104,0.25);}
+
+  /* Why basic ed feature grid */
+  .be-why-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:90px;}
+  @media(max-width:860px){.be-why-grid{grid-template-columns:1fr;}}
+  .be-why-card{
+    background:var(--cream-50); border:1px solid var(--line); border-radius:20px; padding:32px;
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  body.dark .be-why-card{background:#0f2419; border-color:#1d3a2a;}
+  .be-why-card:hover{transform:translateY(-8px); box-shadow:var(--shadow-soft);}
+  .be-why-icon{
+    width:52px;height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+    font-size:1.5rem; background:linear-gradient(135deg,var(--gold-400),var(--gold-500)); margin-bottom:18px;
+  }
+  .be-why-card h4{font-size:1.1rem; color:var(--green-950); margin-bottom:10px;}
+  body.dark .be-why-card h4{color:#eef3ee;}
+  .be-why-card p{font-size:0.88rem; color:var(--ink-600); line-height:1.6; margin:0;}
+  body.dark .be-why-card p{color:#a9bdae;}
+
+  /* footer */
+  .footer{background:var(--green-950); color:#cfe3d5; padding:14px 5% 10px; position:relative; overflow:hidden; font-size:0.68rem;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; position:relative; z-index:2;}
+  @media(max-width:860px){.footer-grid{grid-template-columns:repeat(2,1fr);}}
+  .footer h5{color:#fff; font-size:0.62rem; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px;}
+  .footer ul{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:11px;}
+  .footer a{font-size:0.66rem; color:#b7cabd; transition:color .25s ease; position:relative; display:inline-block;}
+  .footer a:hover{color:var(--gold-400);}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.1); margin-top:6px; padding-top:5px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px; font-size:0.6rem; color:#94ac9b; position:relative; z-index:2;}
+  .wave{position:absolute; bottom:-1px; left:0; width:100%; opacity:0.06;}
+
+  /* back to top */
+  #back-top{
+    position:fixed; bottom:26px; right:26px; width:46px;height:46px; border-radius:50%; z-index:900;
+    background:var(--green-900); color:#fff; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 30px -8px rgba(0,0,0,0.4); opacity:0; transform:translateY(20px); transition:all .35s ease;
+  }
+  #back-top.show{opacity:1; transform:translateY(0);}
+
+
+  /* search */
+  #search-panel{position:fixed; inset:0; background:rgba(7,39,26,0.92); z-index:1300; display:flex; align-items:flex-start; justify-content:center; padding-top:12vh; opacity:0; visibility:hidden; transition:all .3s ease;}
+  #search-panel.open{opacity:1; visibility:visible;}
+  #search-panel input{width:min(600px,88%); padding:20px 24px; border-radius:14px; border:none; font-size:1.1rem; font-family:'Inter'; outline:none;}
+  #search-panel .sclose{position:absolute; top:26px; right:30px; color:#fff; background:none; border:none; font-size:1.6rem; cursor:pointer;}
+
+  ::-webkit-scrollbar{width:9px;}
+  ::-webkit-scrollbar-track{background:var(--cream-100);}
+  ::-webkit-scrollbar-thumb{background:var(--green-700); border-radius:10px;}
+
+  [data-aos]{transition-timing-function:cubic-bezier(.2,.8,.2,1) !important;}
+
+  .nav-links a.active-link{color:var(--green-800);}
+  .nav-links a.active-link::after{transform:scaleX(1);}
+  body.dark .nav-links a.active-link{color:#fff;}
+  #mobile-menu a.active-link{color:var(--gold-400);}
+
+</style>
+</head>
+<body>
+<div id="scroll-progress"></div>
+<div class="cursor-dot" id="cursor-dot"></div>
+
+<nav class="navbar" id="navbar">
+<div class="brand">
+<img alt="De La Salle John Bosco College Logo" class="crest" src="logo.png"/>
+<div class="brand-text">
+<div class="name">DLSJBC</div>
+<div class="sub">De La Salle John Bosco College</div>
+</div>
+</div>
+<div class="nav-links">
+<a href="home.html">Home</a>
+<a href="admission.html">Admission</a>
+<a class="active-link" href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="articles.html">Articles</a>
+<a href="news.html">News</a>
+</div>
+<div class="nav-actions">
+<button class="icon-btn" id="search-open" title="Search">🔍</button>
+<button class="icon-btn" id="dark-toggle" title="Toggle dark mode">🌙</button>
+<a class="apply-glow btn-primary confetti-btn" id="apply-btn" href="contact.html" style="display:inline-flex; align-items:center;">Apply Now</a>
+<button class="burger" id="burger">☰</button>
+</div>
+</nav>
+
+<div id="menu-overlay"></div>
+<div id="mobile-menu">
+<button class="menu-close" id="menu-close">✕</button>
+<a href="home.html">Home</a>
+<a href="admission.html">Admission</a>
+<a class="active-link" href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="articles.html">Articles</a>
+<a href="news.html">News</a>
+</div>
+
+<div id="search-panel">
+<button class="sclose" id="search-close">✕</button>
+<input autofocus="" placeholder="Search programs, events, announcements…" type="text"/>
+</div>
+
+
+<section class="hero" style="min-height:56vh; background-image:linear-gradient(180deg, rgba(7,39,26,0.75) 0%, rgba(11,61,36,0.75) 55%, rgba(15,82,48,0.8) 100%), url('KIDS.png'); background-size:cover; background-position:center;">
+<div class="hero-grid"></div>
+<div class="hero-inner">
+<span class="eyebrow hero-eyebrow" style="opacity:1;">Basic Education</span>
+<h1 style="color:#fdfcf7; font-size:clamp(2.2rem,5vw,3.6rem); opacity:1;">Basic Education (K–10)</h1>
+<p class="hero-sub" style="opacity:1;">A strong foundation from Kindergarten through Grade 10, forming young Lasallians in faith, character, and academic excellence.</p>
+<div class="hero-btns" style="opacity:1;">
+<a class="btn-primary btn-gold confetti-btn" href="contact.html">Apply Now</a>
+<a class="btn-outline" href="about.html#academics">← Back to Programs</a>
+</div>
+</div>
+</section>
+
+<section id="programs-detail">
+<div class="container">
+<div class="section-head center">
+<span class="eyebrow">Programs Offered</span>
+<h2>Basic Education (K–10)</h2>
+<p class="muted" style="margin-top:14px;">One continuous journey — from a child's first day of school to the threshold of senior high.</p>
+</div>
+
+<div class="be-stats" data-aos="fade-up">
+<div class="be-stat"><div class="be-stat-num">11</div><div class="be-stat-label">Grade Levels</div></div>
+<div class="be-stat"><div class="be-stat-num">3</div><div class="be-stat-label">Learning Tiers</div></div>
+<div class="be-stat"><div class="be-stat-num">1:25</div><div class="be-stat-label">Teacher Ratio</div></div>
+<div class="be-stat"><div class="be-stat-num">100%</div><div class="be-stat-label">Values-Based</div></div>
+</div>
+
+<div class="be-tabs" data-aos="fade-up">
+<button class="be-tab active" data-tab="kinder">🧸 Kindergarten</button>
+<button class="be-tab" data-tab="elem">📗 Elementary</button>
+<button class="be-tab" data-tab="junior">🎓 Junior High</button>
+</div>
+
+<div class="be-panel active" id="panel-kinder" data-aos="fade-up">
+<div class="be-panel-card" style="--panel-color:var(--gold-500);">
+<div>
+<div class="be-panel-badge">🧸</div>
+<span class="be-panel-eyebrow">Where it begins</span>
+<h3 class="be-panel-title">Kindergarten</h3>
+<p class="be-panel-desc">Play-based learning that nurtures curiosity, social skills, and a genuine love for school from day one.</p>
+</div>
+<div>
+<div class="be-grade-grid">
+<div class="be-grade"><div class="be-grade-num">K</div><div class="be-grade-label">Kinder</div></div>
+</div>
+<div class="be-tags">
+<span class="be-tag">Motor Skills</span>
+<span class="be-tag">Early Literacy</span>
+<span class="be-tag">Values Formation</span>
+<span class="be-tag">Play-Based</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="be-panel" id="panel-elem" data-aos="fade-up">
+<div class="be-panel-card" style="--panel-color:var(--green-600);">
+<div>
+<div class="be-panel-badge" style="background:var(--green-600);">📗</div>
+<span class="be-panel-eyebrow">Building the basics</span>
+<h3 class="be-panel-title">Elementary · Grades 1–6</h3>
+<p class="be-panel-desc">Core literacy, numeracy, and character formation, laying the groundwork for every subject that follows.</p>
+</div>
+<div>
+<div class="be-grade-grid">
+<div class="be-grade"><div class="be-grade-num">1</div><div class="be-grade-label">Grade 1</div></div>
+<div class="be-grade"><div class="be-grade-num">2</div><div class="be-grade-label">Grade 2</div></div>
+<div class="be-grade"><div class="be-grade-num">3</div><div class="be-grade-label">Grade 3</div></div>
+<div class="be-grade"><div class="be-grade-num">4</div><div class="be-grade-label">Grade 4</div></div>
+<div class="be-grade"><div class="be-grade-num">5</div><div class="be-grade-label">Grade 5</div></div>
+<div class="be-grade"><div class="be-grade-num">6</div><div class="be-grade-label">Grade 6</div></div>
+</div>
+<div class="be-tags">
+<span class="be-tag">Reading Fluency</span>
+<span class="be-tag">Math Foundations</span>
+<span class="be-tag">Science Discovery</span>
+<span class="be-tag">Filipino & English</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="be-panel" id="panel-junior" data-aos="fade-up">
+<div class="be-panel-card" style="--panel-color:var(--green-950);">
+<div>
+<div class="be-panel-badge" style="background:var(--green-950); color:#fff;">🎓</div>
+<span class="be-panel-eyebrow">Preparing for senior high</span>
+<h3 class="be-panel-title">Junior High · Grades 7–10</h3>
+<p class="be-panel-desc">Deeper subject mastery and guided exploration to help students choose the right senior high strand with confidence.</p>
+</div>
+<div>
+<div class="be-grade-grid">
+<div class="be-grade"><div class="be-grade-num">7</div><div class="be-grade-label">Grade 7</div></div>
+<div class="be-grade"><div class="be-grade-num">8</div><div class="be-grade-label">Grade 8</div></div>
+<div class="be-grade"><div class="be-grade-num">9</div><div class="be-grade-label">Grade 9</div></div>
+<div class="be-grade"><div class="be-grade-num">10</div><div class="be-grade-label">Grade 10</div></div>
+</div>
+<div class="be-tags">
+<span class="be-tag">Career Guidance</span>
+<span class="be-tag">Research Skills</span>
+<span class="be-tag">Leadership</span>
+<span class="be-tag">Strand Readiness</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="be-why-grid">
+<div class="be-why-card" data-aos="fade-up" data-aos-delay="0">
+<div class="be-why-icon">✝️</div>
+<h4>Faith-Centered</h4>
+<p>Every subject is taught within a Lasallian framework that shapes character alongside academics.</p>
+</div>
+<div class="be-why-card" data-aos="fade-up" data-aos-delay="100">
+<div class="be-why-icon">👥</div>
+<h4>Small Class Sizes</h4>
+<p>A low teacher-to-student ratio means every learner is known, guided, and supported individually.</p>
+</div>
+<div class="be-why-card" data-aos="fade-up" data-aos-delay="200">
+<div class="be-why-icon">🌱</div>
+<h4>Seamless Progression</h4>
+<p>A single continuous curriculum from Kinder to Grade 10 — no gaps, no surprises, just steady growth.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<footer class="footer" id="admissions">
+<svg class="wave" preserveaspectratio="none" viewbox="0 0 1200 120"><path d="M0,40 C300,100 900,0 1200,60 L1200,120 L0,120 Z" fill="#c9a24a"></path></svg>
+<div class="footer-grid">
+<div>
+<div class="brand" style="margin-bottom:16px;">
+<img alt="De La Salle John Bosco College Logo" class="crest" src="logo.png"/>
+<div class="brand-text"><div class="name" style="color:#fff;">DLSJBC</div><div class="sub">De La Salle John Bosco College</div></div>
+</div>
+<p style="font-size:0.88rem; line-height:1.6; max-width:280px; color:#a9c1af;">Forming Lasallian leaders in faith, service, and excellence since our founding.</p>
+</div>
+<div>
+<h5>Quick Links</h5>
+<ul>
+<li><a href="about.html#about">About Us</a></li>
+<li><a href="about.html#academics">Academics</a></li>
+<li><a href="news.html#news">News</a></li>
+<li><a href="news.html#events">Events</a></li>
+</ul>
+</div>
+<div>
+<h5>Admissions</h5>
+<ul>
+<li><a href="#">Online Admission Portal</a></li>
+<li><a href="#">Downloadable Forms</a></li>
+<li><a href="#">Scholarships</a></li>
+<li><a href="#">Student Portal</a></li>
+</ul>
+</div>
+<div>
+<h5>Connect</h5>
+<ul>
+<li><a href="#">Facebook</a></li>
+<li><a href="#">Instagram</a></li>
+<li><a href="#">YouTube</a></li>
+<li><a href="#">Privacy Policy</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 De La Salle John Bosco College. All rights reserved.</span>
+<span>Faith · Service · Communion in Mission</span>
+</div>
+</footer>
+
+<button id="back-top">↑</button>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Custom cursor: single glowing dot, no ring
+  const cDot = document.getElementById('cursor-dot');
+  if (cDot && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    window.addEventListener('mousemove', (e)=>{
+      cDot.style.left = e.clientX+'px'; cDot.style.top = e.clientY+'px';
+    });
+    document.addEventListener('mousedown', ()=>cDot.classList.add('clicking'));
+    document.addEventListener('mouseup', ()=>cDot.classList.remove('clicking'));
+    const hoverTargets = 'a, button, .magnetic, input, textarea, select, .card, .faq-q';
+    document.addEventListener('mouseover', (e)=>{
+      if (e.target.closest(hoverTargets)) cDot.classList.add('hovering');
+    });
+    document.addEventListener('mouseout', (e)=>{
+      if (e.target.closest(hoverTargets)) cDot.classList.remove('hovering');
+    });
+    document.addEventListener('mouseleave', ()=>{ cDot.style.opacity='0'; });
+    document.addEventListener('mouseenter', ()=>{ cDot.style.opacity='1'; });
+  }
+
+
+  AOS.init({duration:700, once:true, offset:60});
+
+  // Apply saved theme
+  if(localStorage.getItem('dlsjbc-theme') === 'dark'){
+    document.body.classList.add('dark');
+    const dt = document.getElementById('dark-toggle');
+    if(dt) dt.textContent = '☀️';
+  }
+
+  // Scroll progress + navbar + back to top
+  const navbar = document.getElementById('navbar');
+  const backTop = document.getElementById('back-top');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    document.getElementById('scroll-progress').style.width = scrolled + '%';
+    navbar.classList.toggle('scrolled', h.scrollTop > 40);
+    backTop.classList.toggle('show', h.scrollTop > 500);
+  });
+  backTop.addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'}));
+
+  // Dark mode
+  document.getElementById('dark-toggle').addEventListener('click', (e) => {
+    document.body.classList.toggle('dark');
+    const isDark = document.body.classList.contains('dark');
+    e.target.textContent = isDark ? '☀️' : '🌙';
+    localStorage.setItem('dlsjbc-theme', isDark ? 'dark' : 'light');
+  });
+
+  // Mobile menu
+  const menu = document.getElementById('mobile-menu');
+  const overlay = document.getElementById('menu-overlay');
+  const openMenu = () => {menu.classList.add('open'); overlay.classList.add('show');};
+  const closeMenu = () => {menu.classList.remove('open'); overlay.classList.remove('show');};
+  document.getElementById('burger').addEventListener('click', openMenu);
+  document.getElementById('menu-close').addEventListener('click', closeMenu);
+  overlay.addEventListener('click', closeMenu);
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click', closeMenu));
+
+  // Search
+  const searchPanel = document.getElementById('search-panel');
+  document.getElementById('search-open').addEventListener('click', ()=>{
+    searchPanel.classList.add('open');
+    searchPanel.querySelector('input').focus();
+  });
+  document.getElementById('search-close').addEventListener('click', ()=>searchPanel.classList.remove('open'));
+
+  // Basic Education level tabs
+  document.querySelectorAll('.be-tab').forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      document.querySelectorAll('.be-tab').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.be-panel').forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('panel-'+tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Confetti on any Apply button
+  function confettiBurst(x,y){
+    const colors = ['#c9a24a','#0f5230','#dab868','#14663c'];
+    for(let i=0;i<28;i++){
+      const c = document.createElement('div');
+      c.style.position='fixed'; c.style.left=x+'px'; c.style.top=y+'px';
+      c.style.width='8px'; c.style.height='8px'; c.style.borderRadius = Math.random()>0.5?'50%':'2px';
+      c.style.background = colors[Math.floor(Math.random()*colors.length)];
+      c.style.zIndex = 5000; c.style.pointerEvents='none';
+      document.body.appendChild(c);
+      gsap.to(c, {
+        x:(Math.random()-0.5)*300, y: 200+Math.random()*200, rotation: Math.random()*360,
+        opacity:0, duration: 1+Math.random(), ease:'power2.out',
+        onComplete:()=>c.remove()
+      });
+    }
+  }
+  document.querySelectorAll('.confetti-btn').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{ confettiBurst(e.clientX, e.clientY); });
+  });
+});
+</script>
+</body>
+</html>
